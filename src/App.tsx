@@ -79,7 +79,7 @@ const Root = () => {
             />
             <span className="flex flex-col">
               <span className="text-xl font-semibold tracking-normal text-white sm:text-2xl">William Kieffer</span>
-              <span className="text-sm text-zinc-400">CTO, Expressive Lighting</span>
+              <span className="text-sm text-zinc-400">Founder, Alderfall</span>
             </span>
           </Link>
           <div className="flex items-center gap-2">
@@ -144,7 +144,7 @@ const Root = () => {
         <Outlet />
       </main>
       <footer className="mx-auto max-w-7xl px-5 py-10 text-sm text-zinc-500 lg:px-8">
-        <div className="border-t border-white/10 pt-6">Last updated August 2026</div>
+        <div className="border-t border-white/10 pt-6">Last updated December 2026</div>
       </footer>
     </div>
   )

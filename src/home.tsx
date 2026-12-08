@@ -4,27 +4,10 @@ import linkedinphoto from './assets/linkedinphoto.png'
 import pokeMark from './assets/poke-mark.svg'
 import pulseLogo from './assets/pulseLogo.png'
 import verdeLogo from './assets/verdeLogo.png'
-import appleAppStore from './assets/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg'
+import { aiTools } from './skills'
 import ReactMarkdown from 'react-markdown'
 import Masonry from '@mui/lab/Masonry'
-import {
-  Archive,
-  ArrowSquareOut,
-  Briefcase,
-  ChartLineUp,
-  CloudArrowUp,
-  Database,
-  Desktop,
-  FileText,
-  Folders,
-  GitBranch,
-  Lock,
-  ShieldCheck,
-  Sparkle,
-  TerminalWindow,
-  UsersThree,
-  X,
-} from '@phosphor-icons/react'
+import { Archive, ArrowSquareOut, GitBranch, Lock, X } from '@phosphor-icons/react'
 
 type Project = {
   id: number
@@ -42,11 +25,32 @@ type Project = {
 }
 
 const GITHUB_REPOS_URL = 'https://api.github.com/users/willkieffer/repos?per_page=100&sort=updated'
-const POKE_APP_URL = 'https://app.poke.williamkieffer.works'
-const PULSE_APP_STORE_URL = 'https://apps.apple.com/us/app/pulse-health-assistant/id6670768611'
-const PULSE_SITE_URL = 'https://pulse.williamkieffer.works/'
-const VERDE_SITE_URL = 'https://verde.williamkieffer.works'
-const VERDE_WEB_APP_URL = 'https://app.verde.williamkieffer.works'
+const personalProjects = [
+  {
+    name: 'Poke',
+    category: 'Personal health experiments',
+    logo: pokeMark,
+    color: 'border-blue-300/20 bg-blue-400/[0.06]',
+    description:
+      'I built Poke to compare a plan with what actually happened. It lined up workouts, meals, supplements, and daily observations on one timeline. Its charts showed how much data supported a pattern and how uncertain the estimate was.',
+  },
+  {
+    name: 'Verde Financial',
+    category: 'Personal finance',
+    logo: verdeLogo,
+    color: 'border-emerald-300/20 bg-emerald-300/[0.06]',
+    description:
+      'Verde brought linked accounts, budgets, and recurring charges into one view. I built a debt planner that used balances, payment dates, and the money left after expenses to show how a repayment plan could play out over time.',
+  },
+  {
+    name: 'Pulse Health Assistant',
+    category: 'Meal planning and activity',
+    logo: pulseLogo,
+    color: 'border-amber-200/20 bg-amber-100/[0.06]',
+    description:
+      'I built Pulse in Flutter and released it on iOS. Someone planning a week of meals could create a recipe with AI, add it to their plan, and turn the ingredients into a grocery list. The app also let people log activity and share recipes with friends.',
+  },
+]
 
 const capabilitiesAndStack = [
   'Technology leadership',
@@ -56,6 +60,7 @@ const capabilitiesAndStack = [
   'React',
   'Electron',
   'GraphQL',
+  'SQL',
   'Apollo',
   'AWS',
   'Serverless',
@@ -65,107 +70,24 @@ const capabilitiesAndStack = [
   'Lambda',
   'PDF/Excel generation',
   'Native Windows APIs',
-  'OpenAI',
   'Microsoft Graph',
   'Sentry',
 ]
 
-const profileSummary = [
-  { value: 'CTO', label: 'Expressive Lighting' },
-  { value: 'Internal tools', label: 'Quoting, projects, files, and reporting' },
-  { value: 'Workflow automation', label: 'Software for clearer operations' },
-]
-
-const focusAreas = [
+const alderfallDemos = [
   {
-    title: 'Operational workflow tools',
+    name: 'Juniper Table',
     description:
-      'I build software around the way teams actually work: quoting, project handoffs, task tracking, files, approvals, and reporting.',
-    icon: Folders,
+      'A produce invoice comes in $82 higher than expected. See how the restaurant catches the error, gets a corrected invoice, and matches the payment to its bank record.',
+    href: 'https://alderfall.co/assets/demos/juniper-table.html',
+    action: 'View restaurant demo',
   },
   {
-    title: 'Reliable internal systems',
+    name: 'Willow Dental',
     description:
-      'I turn scattered process knowledge into structured data, clear permissions, generated documents, and repeatable workflows.',
-    icon: Database,
-  },
-  {
-    title: 'Practical automation',
-    description:
-      'I use APIs and AI where they remove real friction: email handling, data review, document workflows, and routine operational steps.',
-    icon: Sparkle,
-  },
-]
-
-const exlLeadershipSnapshot = [
-  { title: 'Role', value: 'Technology leadership and hands-on product engineering', icon: Briefcase },
-  { title: 'Scope', value: 'Internal software for daily project and revenue workflows', icon: Desktop },
-  { title: 'Goal', value: 'Fewer manual handoffs and more dependable execution', icon: ChartLineUp },
-]
-
-const exlPlatformSnapshot = [
-  { value: 'Quoting', label: 'Structured line-item workflows and generated documents' },
-  { value: 'Projects', label: 'Records, files, tasks, communication, and coordination' },
-  { value: 'Automation', label: 'Email, reporting, AI assistance, and admin workflows' },
-]
-
-const exlPlatformHighlights = [
-  {
-    title: 'Project operations',
-    description:
-      'A shared workspace for project records, files, tasks, communication, and the context people need to move work forward.',
-    icon: Folders,
-  },
-  {
-    title: 'Quoting workflows',
-    description:
-      'Dense line-item editing, approvals, imports, and PDF/Excel generation for the parts of the business where accuracy matters.',
-    icon: FileText,
-  },
-  {
-    title: 'Team visibility',
-    description:
-      'Locks, notifications, review flows, and shared state help estimating, project management, and administration stay aligned.',
-    icon: UsersThree,
-  },
-  {
-    title: 'Structured data',
-    description:
-      'GraphQL, generated types, migrations, and authorization rules keep business records consistent across the application.',
-    icon: Database,
-  },
-  {
-    title: 'AI-assisted work',
-    description:
-      'AI supports repetitive review and routing steps where a human should still stay in control of the final decision.',
-    icon: Sparkle,
-  },
-  {
-    title: 'Production ownership',
-    description:
-      'Version gates, packaging, error reporting, and support workflows keep the platform maintainable after launch.',
-    icon: ShieldCheck,
-  },
-]
-
-const exlPlatformArchitecture = [
-  {
-    title: 'Desktop application',
-    description:
-      'Electron and React provide a focused workspace for high-volume operational tasks and Windows-native behavior.',
-    icon: Desktop,
-  },
-  {
-    title: 'Typed product UI',
-    description:
-      'TypeScript, Apollo, generated GraphQL types, and saved table state support data-heavy screens without guesswork.',
-    icon: TerminalWindow,
-  },
-  {
-    title: 'Backend services',
-    description:
-      'AWS services support authentication, files, realtime events, email workflows, search, and business data.',
-    icon: CloudArrowUp,
+      'An email about an after-work cleaning becomes an appointment. See how the practice keeps the patient’s request, the booking, and the confirmation together.',
+    href: 'https://alderfall.co/assets/demos/willow-dental.html',
+    action: 'View dental practice demo',
   },
 ]
 
@@ -374,46 +296,34 @@ const Home = () => {
 
       <section className="mx-auto grid w-full max-w-7xl gap-10 overflow-hidden px-5 py-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:px-8 lg:py-16">
         <div className="hero-copy w-full min-w-0">
-          <div className="inline-flex rounded-full border border-emerald-300/25 bg-emerald-300/10 px-3 py-1 text-sm font-medium text-emerald-100">
-            CTO, Expressive Lighting
-          </div>
-          <h1 className="mt-6 w-full max-w-xs text-3xl font-semibold leading-tight text-white sm:max-w-4xl sm:text-5xl lg:text-6xl">
-            <span className="block">I build software</span>
-            <span className="block">that makes operations</span>
-            <span className="block">easier to run.</span>
+          <p className="text-sm font-medium uppercase tracking-[0.18em] text-emerald-200">Founder of Alderfall</p>
+          <h1 className="mt-5 max-w-2xl text-4xl font-semibold leading-tight text-white sm:text-5xl lg:text-6xl">
+            Full business automation
           </h1>
-          <p className="mt-5 w-full max-w-xs break-words text-base leading-7 text-zinc-300 sm:max-w-2xl sm:text-lg sm:leading-8">
-            I&apos;m William Kieffer, CTO of Expressive Lighting. I lead technology and build internal tools that make
-            quoting, project work, files, reporting, and day-to-day coordination more reliable.
+          <p className="mt-5 max-w-xl text-base leading-7 text-zinc-300 sm:text-lg sm:leading-8">
+            I founded Alderfall to build custom systems that automate a company’s day-to-day operations. That work
+            spans the whole business, from how it serves customers to how it schedules work and manages its finances.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <Link
-              to="/resume"
+            <a
+              href="#alderfall-work"
               className="inline-flex items-center justify-center rounded-md bg-white px-4 py-2.5 text-sm font-semibold text-zinc-950 transition-colors hover:bg-cyan-100"
             >
-              View resume
-            </Link>
-            <a
-              href="#exl-platform-case-study"
+              See my work
+            </a>
+            <Link
+              to="/resume"
               className="inline-flex items-center justify-center rounded-md border border-white/15 bg-white/[0.04] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:border-cyan-300/50 hover:text-cyan-100"
             >
-              See featured work
-            </a>
+              View résumé
+            </Link>
             <a
-              href="mailto:william.kieffer@outlook.com"
-              className="inline-flex items-center justify-center rounded-md border border-white/15 bg-white/[0.04] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:border-emerald-300/50 hover:text-emerald-100"
+              href="mailto:william@alderfall.co"
+              className="inline-flex items-center justify-center px-2 py-2.5 text-sm font-medium text-emerald-100 underline underline-offset-4"
             >
-              Contact
+              Get in touch
             </a>
           </div>
-          <dl className="mt-9 grid w-full max-w-xs gap-3 sm:max-w-none sm:grid-cols-3">
-            {profileSummary.map((point) => (
-              <div key={point.value} className="rounded-md border border-white/10 bg-white/[0.035] p-4">
-                <dt className="text-sm text-zinc-500">{point.label}</dt>
-                <dd className="mt-1 font-semibold text-white">{point.value}</dd>
-              </div>
-            ))}
-          </dl>
         </div>
         <div className="hero-portrait mx-auto flex min-w-0 flex-col items-center gap-4 lg:items-end">
           <div className="relative flex justify-center">
@@ -426,266 +336,69 @@ const Home = () => {
               className="relative aspect-square w-64 rounded-md border border-white/15 object-cover shadow-[0_28px_80px_rgba(0,0,0,0.45)] sm:w-80"
             />
           </div>
-          <div className="w-full max-w-80 rounded-md border border-white/10 bg-zinc-950/90 p-4 shadow-2xl backdrop-blur">
-            <div className="text-sm uppercase tracking-[0.18em] text-cyan-200">Current focus</div>
-            <div className="mt-1 text-sm leading-6 text-zinc-300">
-              Leading technical direction while staying close to the software that runs the business.
-            </div>
-          </div>
         </div>
       </section>
 
       <section className="border-y border-white/10 bg-white/[0.025]">
         <div className="mx-auto max-w-7xl px-5 py-12 lg:px-8">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <div className="text-sm uppercase tracking-[0.2em] text-cyan-200">What I do</div>
-              <h2 className="mt-2 text-3xl font-semibold text-white">Custom software for operational work</h2>
-            </div>
-            <p className="max-w-xl text-sm leading-6 text-zinc-400">
-              My work sits where business process, product judgment, and engineering meet. The goal is simple: replace
-              fragile manual steps with software people can trust.
-            </p>
-          </div>
-
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
-            {focusAreas.map(({ title, description, icon: Icon }) => (
-              <article
-                key={title}
-                className="rounded-md border border-white/10 bg-zinc-950/45 p-5 transition-colors hover:border-emerald-300/30"
-              >
-                <span className="grid h-11 w-11 place-items-center rounded-md border border-emerald-300/20 bg-emerald-300/10 text-emerald-100">
-                  <Icon size={22} weight="duotone" aria-hidden />
-                </span>
-                <h3 className="mt-4 text-lg font-semibold text-white">{title}</h3>
-                <p className="mt-2 text-sm leading-6 text-zinc-400">{description}</p>
-              </article>
-            ))}
-          </div>
-
-          <div id="exl-platform-case-study" className="mt-8 scroll-mt-28 border-y border-cyan-300/20 py-8">
-            <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
-              <div className="max-w-4xl">
-                <div className="inline-flex items-center gap-2 rounded-full border border-cyan-300/25 bg-cyan-300/10 px-3 py-1 text-sm font-medium text-cyan-100">
-                  <Desktop size={15} weight="duotone" aria-hidden />
-                  Expressive Lighting (EXL)
-                </div>
-                <h3 className="mt-5 text-3xl font-semibold leading-tight text-white sm:text-4xl">
-                  Expressive Lighting operations platform
-                </h3>
-                <p className="mt-5 text-lg leading-8 text-zinc-300">
-                  A desktop-first internal system for the core workflows behind Expressive Lighting: quotes, projects,
-                  files, tasks, email, reporting, and administration.
-                </p>
-                <p className="mt-4 leading-7 text-zinc-400">
-                  I lead the roadmap and build the platform hands-on, keeping the software close to the people using it
-                  while giving the company a more consistent way to run complex work.
-                </p>
-              </div>
-              <div className="grid w-full gap-3 rounded-md border border-white/10 bg-zinc-950/55 p-4 lg:w-80">
-                {exlLeadershipSnapshot.map(({ title, value, icon: Icon }) => (
-                  <div key={title} className="grid grid-cols-[auto_1fr] gap-3">
-                    <span className="grid h-10 w-10 place-items-center rounded-md border border-white/10 bg-white/[0.04] text-cyan-100">
-                      <Icon size={20} weight="duotone" aria-hidden />
-                    </span>
-                    <div>
-                      <div className="text-xs uppercase tracking-[0.18em] text-zinc-500">{title}</div>
-                      <div className="mt-1 text-sm font-medium leading-6 text-zinc-100">{value}</div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <dl className="mt-7 grid gap-3 lg:grid-cols-3">
-              {exlPlatformSnapshot.map((item) => (
-                <div key={item.value} className="rounded-md border border-white/10 bg-white/[0.035] p-4">
-                  <dt className="text-sm text-zinc-500">{item.label}</dt>
-                  <dd className="mt-2 text-lg font-semibold text-white">{item.value}</dd>
-                </div>
-              ))}
-            </dl>
-
-            <div className="mt-8 grid gap-5 lg:grid-cols-[0.9fr_1.1fr]">
+          <section id="alderfall-work" aria-labelledby="alderfall-title" className="scroll-mt-52 sm:scroll-mt-36">
+            <div className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
               <div>
-                <div className="text-sm uppercase tracking-[0.2em] text-cyan-200">How it works</div>
-                <h4 className="mt-2 text-2xl font-semibold text-white">A practical system for real business flow</h4>
-                <p className="mt-4 leading-7 text-zinc-400">
-                  The platform combines desktop behavior, cloud data, document generation, permissions, and automation
-                  in one place. It is built for daily use, not demos.
+                <h2 id="alderfall-title" className="text-3xl font-semibold text-white sm:text-4xl">My work at Alderfall</h2>
+                <a href="https://alderfall.co/" className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-emerald-100 underline underline-offset-4">
+                  alderfall.co <ArrowSquareOut size={16} aria-hidden />
+                </a>
+              </div>
+              <div className="max-w-2xl space-y-4 leading-7 text-zinc-300">
+                <p>
+                  I map out how the business operates, design the system as a whole, and build it in stages. That
+                  way, a change in one place can set the next part of the business in motion automatically.
+                </p>
+                <p>
+                  In December 2026, Alderfall’s own operations software went live. I built it to connect our
+                  customer records, service agreements, projects, and billing in one system.
                 </p>
               </div>
-              <div className="grid gap-3">
-                {exlPlatformArchitecture.map(({ title, description, icon: Icon }) => (
-                  <article
-                    key={title}
-                    className="grid gap-3 rounded-md border border-white/10 bg-zinc-950/45 p-4 sm:grid-cols-[auto_1fr]"
-                  >
-                    <span className="grid h-11 w-11 place-items-center rounded-md border border-cyan-300/20 bg-cyan-300/10 text-cyan-100">
-                      <Icon size={22} weight="duotone" aria-hidden />
+            </div>
+
+            <div className="mt-10">
+              <h3 className="text-xl font-semibold text-white">Automation demos</h3>
+              <p className="mt-2 text-sm leading-6 text-zinc-400">
+                Explore a day-to-day task at a fictional restaurant or dental practice.
+              </p>
+              <div className="mt-4 grid gap-4 md:grid-cols-2">
+                {alderfallDemos.map((demo) => (
+                  <article key={demo.name} className="flex flex-col rounded-md border border-emerald-300/20 bg-emerald-300/[0.04] p-5">
+                    <h4 className="text-lg font-semibold text-white">{demo.name}</h4>
+                    <p className="mb-4 mt-2 flex-1 leading-7 text-zinc-300">{demo.description}</p>
+                    <a href={demo.href} className="inline-flex w-fit items-center gap-2 text-sm font-medium text-emerald-100 underline underline-offset-4">
+                      {demo.action} <ArrowSquareOut size={16} aria-hidden />
+                    </a>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          <section aria-labelledby="personal-projects-title" className="mt-12 border-t border-white/10 pt-10">
+            <h2 id="personal-projects-title" className="text-2xl font-semibold text-white">Personal projects</h2>
+            <div className="mt-5 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+              {personalProjects.map(({ name, category, logo, color, description }) => (
+                <article key={name} className={`rounded-md border p-5 ${color}`}>
+                  <div className="flex items-center gap-4">
+                    <span className="grid h-14 w-14 shrink-0 place-items-center rounded-md bg-white p-2">
+                      <img src={logo} alt="" className="max-h-10 object-contain" />
                     </span>
                     <div>
-                      <h5 className="text-base font-semibold text-white">{title}</h5>
-                      <p className="mt-1 text-sm leading-6 text-zinc-400">{description}</p>
+                      <p className="text-sm text-zinc-400">{category}</p>
+                      <h3 className="mt-1 text-xl font-semibold text-white">{name}</h3>
                     </div>
-                  </article>
-                ))}
-              </div>
-            </div>
-
-            <div className="mt-8">
-              <div className="text-sm uppercase tracking-[0.2em] text-cyan-200">Key responsibilities</div>
-              <h4 className="mt-2 text-2xl font-semibold text-white">Representative work</h4>
-              <div className="mt-5 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-                {exlPlatformHighlights.map(({ title, description, icon: Icon }) => (
-                  <article
-                    key={title}
-                    className="rounded-md border border-white/10 bg-white/[0.035] p-4 transition-colors hover:border-cyan-300/35"
-                  >
-                    <div className="flex items-center gap-3">
-                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-md border border-white/10 bg-white/[0.05] text-cyan-100">
-                        <Icon size={21} weight="duotone" aria-hidden />
-                      </span>
-                      <h5 className="text-base font-semibold text-white">{title}</h5>
-                    </div>
-                    <p className="mt-3 text-sm leading-6 text-zinc-400">{description}</p>
-                  </article>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <div className="text-sm uppercase tracking-[0.2em] text-cyan-200">Selected product work</div>
-              <h3 className="mt-2 text-2xl font-semibold text-white">Independent apps and experiments</h3>
-            </div>
-            <p className="max-w-xl text-sm leading-6 text-zinc-400">
-              Smaller products where I can explore product design, mobile delivery, and consumer workflows.
-            </p>
-          </div>
-
-          <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-            <article className="group rounded-md border border-blue-300/20 bg-blue-400/[0.06] p-5 transition-colors hover:border-blue-200/50">
-              <div className="flex items-start justify-between gap-4">
-                <div className="flex items-center gap-4">
-                  <span className="grid h-16 w-16 shrink-0 place-items-center rounded-md bg-white p-2">
-                    <img src={pokeMark} alt="Poke logo" className="max-h-12 object-contain" />
-                  </span>
-                  <div>
-                    <div className="text-sm uppercase tracking-[0.18em] text-blue-100">Health &amp; N-of-1</div>
-                    <div className="mt-1 text-2xl font-semibold text-white">Poke</div>
                   </div>
-                </div>
-                <ArrowSquareOut
-                  size={22}
-                  className="shrink-0 text-blue-100 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                  aria-hidden
-                />
-              </div>
-              <p className="mt-5 leading-7 text-zinc-300">
-                A private-first tracker for health, fitness, nutrition, supplements, and personal experiments—bringing
-                plans, history, observations, and uncertainty into one clear timeline.
-              </p>
-              <a
-                href={POKE_APP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-blue-100 underline underline-offset-4"
-              >
-                Open app
-                <ArrowSquareOut size={15} aria-hidden />
-              </a>
-            </article>
-            <article className="group rounded-md border border-emerald-300/20 bg-emerald-300/[0.06] p-5 transition-colors hover:border-emerald-200/50">
-              <div className="flex items-start justify-between gap-4">
-                <div className="flex items-center gap-4">
-                  <span className="grid h-16 w-16 shrink-0 place-items-center rounded-md bg-white p-2">
-                    <img src={verdeLogo} alt="Verde Financial logo" className="max-h-12 object-contain" />
-                  </span>
-                  <div>
-                    <div className="text-sm uppercase tracking-[0.18em] text-emerald-100">Personal finance</div>
-                    <div className="mt-1 text-2xl font-semibold text-white">Verde Financial</div>
-                  </div>
-                </div>
-                <ArrowSquareOut
-                  size={22}
-                  className="shrink-0 text-emerald-100 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                  aria-hidden
-                />
-              </div>
-              <p className="mt-5 leading-7 text-zinc-300">
-                A finance product focused on budgeting, account visibility, recurring charges, and debt planning.
-              </p>
-              <div className="mt-4 flex flex-wrap gap-3">
-                <a
-                  href={VERDE_SITE_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-emerald-100 underline underline-offset-4"
-                >
-                  View promo page
-                  <ArrowSquareOut size={15} aria-hidden />
-                </a>
-                <a
-                  href={VERDE_WEB_APP_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-emerald-100 underline underline-offset-4"
-                >
-                  Open web app
-                  <ArrowSquareOut size={15} aria-hidden />
-                </a>
-              </div>
-            </article>
-            <div className="rounded-md border border-amber-200/20 bg-amber-100/[0.06] p-5">
-              <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-                <div className="flex items-center gap-4">
-                  <span className="grid h-16 w-16 shrink-0 place-items-center rounded-md bg-white p-2">
-                    <img
-                      src={pulseLogo}
-                      title="Pulse Health Assistant logo"
-                      id="MealPrepLogo"
-                      alt="Pulse Health Assistant logo"
-                      className="max-h-12 object-contain"
-                    />
-                  </span>
-                  <div>
-                    <div className="text-sm uppercase tracking-[0.18em] text-amber-100">Mobile app</div>
-                    <div className="mt-1 text-2xl font-semibold text-white">Pulse Health Assistant</div>
-                  </div>
-                </div>
-                <a
-                  href={PULSE_APP_STORE_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-fit"
-                  aria-label="Download Pulse Health Assistant on the App Store"
-                >
-                  <img
-                    src={appleAppStore}
-                    title="Apple App Store"
-                    id="Apple App Store"
-                    alt="Download on the App Store"
-                    width={150}
-                  />
-                </a>
-              </div>
-              <p className="mt-5 leading-7 text-zinc-300">A mobile app for planning around personal health goals.</p>
-              <div className="mt-4 flex flex-wrap items-center gap-3">
-                <span className="text-sm text-zinc-500">Coming soon to Android</span>
-                <a
-                  href={PULSE_SITE_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-amber-100 underline underline-offset-4"
-                >
-                  Learn more
-                  <ArrowSquareOut size={15} aria-hidden />
-                </a>
-              </div>
+                  <p className="mt-4 leading-7 text-zinc-300">{description}</p>
+                </article>
+              ))}
             </div>
-          </div>
+          </section>
         </div>
       </section>
 
@@ -693,19 +406,24 @@ const Home = () => {
         <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
           <div>
             <div className="text-sm uppercase tracking-[0.2em] text-cyan-200">Toolkit</div>
-            <h2 className="mt-2 text-3xl font-semibold text-white">Tools I use to ship reliable systems</h2>
+            <h2 className="mt-2 text-3xl font-semibold text-white">Tools I work with</h2>
             <p className="mt-4 leading-7 text-zinc-400">
-              I choose boring, dependable technology where possible and focus the complexity on the business problem.
+              I use AI tools to explore an implementation, review changes, and write tests. Most of the software
+              I build is in TypeScript and React, with SQL for business records.
             </p>
           </div>
-          <div className="flex flex-wrap gap-2.5">
-            {capabilitiesAndStack.map((tech) => (
-              <span
-                key={tech}
-                className="rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-2 text-sm text-zinc-200"
-              >
-                {tech}
-              </span>
+          <div className="space-y-5">
+            {[{ name: 'AI tools', tools: aiTools }, { name: 'Engineering', tools: capabilitiesAndStack }].map((group) => (
+              <div key={group.name}>
+                <h3 className="mb-2 text-sm font-medium text-zinc-300">{group.name}</h3>
+                <ul className="flex flex-wrap gap-2.5">
+                  {group.tools.map((tool) => (
+                    <li key={tool} className="rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-2 text-sm text-zinc-200">
+                      {tool}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
           </div>
         </div>
