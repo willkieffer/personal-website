@@ -1,0 +1,18 @@
+{
+  "/": {
+    "title": "William Kieffer | Founder, Alderfall",
+    "description": "William Kieffer founded Alderfall to automate business operations, from customer service and scheduling to finance. Explore his work, demos and projects."
+  },
+  "/resume": {
+    "title": "William Kieffer Résumé | Experience and Education",
+    "description": "Read William Kieffer’s résumé, including his work as founder of Alderfall and chief technology officer at Expressive Lighting, or download a PDF."
+  },
+  "/personal": {
+    "title": "Personal Interests and Volunteering | William Kieffer",
+    "description": "Explore William Kieffer’s interests in volunteering, cycling the Empire State Trail and visiting U.S. national parks."
+  },
+  "/nycbikeracks": {
+    "title": "NYC Bike Rack Locator | William Kieffer",
+    "description": "Find nearby public bicycle parking in New York City with William Kieffer’s bike rack locator."
+  }
+}

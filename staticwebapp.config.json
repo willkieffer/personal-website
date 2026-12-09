@@ -1,20 +1,25 @@
 {
-  "trailingSlash": "auto",
+  "trailingSlash": "never",
   "routes": [
     {
-      "route": "/"
+      "route": "/resume",
+      "rewrite": "/resume/index.html"
     },
     {
-      "route": "/resume"
+      "route": "/personal",
+      "rewrite": "/personal/index.html"
     },
     {
-      "route": "/personal"
-    },
-    {
-      "route": "/nycbikeracks"
+      "route": "/nycbikeracks",
+      "rewrite": "/nycbikeracks/index.html"
     }
   ],
   "navigationFallback": {
-    "rewrite": "/index.html"
+    "rewrite": "/index.html",
+    "exclude": [
+      "/sitemap.xml",
+      "/robots.txt",
+      "/assets/*"
+    ]
   }
 }

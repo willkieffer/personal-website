@@ -1,4 +1,6 @@
 import { createBrowserRouter, Link, Outlet, RouterProvider, useLocation } from 'react-router-dom'
+import { useLayoutEffect } from 'react'
+import sitePages from './site-pages.json'
 import Home from './home.tsx'
 import Resume from './resume.tsx'
 import Personal from './personal.tsx'
@@ -66,6 +68,14 @@ function App() {
 
 const Root = () => {
   const location = useLocation()
+  useLayoutEffect(() => {
+    const path = location.pathname.replace(/\/$/, '') || '/'
+    const page = sitePages[path as keyof typeof sitePages]
+    if (!page) return
+    document.title = page.title
+    document.querySelector('meta[name="description"]')?.setAttribute('content', page.description)
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', 'https://www.williamkieffer.works' + path)
+  }, [location.pathname])
 
   return (
     <div className="site-shell min-h-screen overflow-x-hidden bg-[#101113] text-zinc-100">
