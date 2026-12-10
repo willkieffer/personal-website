@@ -83,7 +83,7 @@ const Root = () => {
         <div className="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-4 sm:flex-row sm:items-center sm:justify-between lg:px-8">
           <Link to="/" className="group flex w-fit items-center gap-3 no-underline" aria-label="William Kieffer home">
             <img
-              src="/favicon.png"
+              src="/wk-monogram.svg"
               alt=""
               className="h-11 w-11 shrink-0 rounded-md object-cover shadow-[0_14px_40px_rgba(0,0,0,0.3)] transition-transform group-hover:-translate-y-0.5"
             />
