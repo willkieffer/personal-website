@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import alderfallLogo from './assets/alderfall-logo.png'
 import headshot from './assets/william-kieffer.webp'
 import pokeMark from './assets/poke-mark.svg'
 import pulseLogo from './assets/pulseLogo.png'
+import shoreweekBeach from './assets/shoreweek.jpg'
 import verdeLogo from './assets/verdeLogo.png'
 import { aiTools } from './skills'
 import ReactMarkdown from 'react-markdown'
@@ -343,11 +345,19 @@ const Home = () => {
         <div className="mx-auto max-w-7xl px-5 py-12 lg:px-8">
           <section id="alderfall-work" aria-labelledby="alderfall-title" className="scroll-mt-52 sm:scroll-mt-36">
             <div className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
-              <div>
-                <h2 id="alderfall-title" className="text-3xl font-semibold text-white sm:text-4xl">My work at Alderfall</h2>
-                <a href="https://alderfall.co/" className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-emerald-100 underline underline-offset-4">
-                  alderfall.co <ArrowSquareOut size={16} aria-hidden />
-                </a>
+              <div className="flex items-center gap-3 self-start">
+                <img src={alderfallLogo} alt="" className="h-12 w-12 shrink-0 sm:h-16 sm:w-16" />
+                <div>
+                  <h2 id="alderfall-title" className="text-2xl font-semibold text-white sm:text-3xl xl:text-4xl">
+                    My work at Alderfall
+                  </h2>
+                  <a
+                    href="https://alderfall.co/"
+                    className="mt-2 inline-flex items-center gap-2 text-sm font-medium text-emerald-100 underline underline-offset-4"
+                  >
+                    alderfall.co <ArrowSquareOut size={16} aria-hidden />
+                  </a>
+                </div>
               </div>
               <div className="max-w-2xl space-y-4 leading-7 text-zinc-300">
                 <p>
@@ -360,6 +370,34 @@ const Home = () => {
                 </p>
               </div>
             </div>
+
+            <article
+              id="shoreweek"
+              className="mt-10 grid scroll-mt-52 items-center gap-5 sm:scroll-mt-36 md:grid-cols-[0.8fr_1.2fr] lg:gap-12"
+            >
+              <img
+                src={shoreweekBeach}
+                alt=""
+                width={1922}
+                height={818}
+                loading="lazy"
+                className="w-full rounded-md object-cover md:h-full"
+              />
+              <div className="max-w-2xl">
+                <h3 className="text-xl font-semibold text-white">Shoreweek</h3>
+                <p className="mt-2 leading-7 text-zinc-300">
+                  I’m building Shoreweek to help people share a beach house on Fire Island. The preview shows how
+                  the cost per person changes as friends join a trip and how owners can offer a few nights between
+                  summer shares.
+                </p>
+                <a
+                  href="https://shoreweek.williamkieffer.works/"
+                  className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-emerald-100 underline underline-offset-4"
+                >
+                  Explore the Shoreweek preview <ArrowSquareOut size={16} aria-hidden />
+                </a>
+              </div>
+            </article>
 
             <div className="mt-10">
               <h3 className="text-xl font-semibold text-white">Automation demos</h3>
