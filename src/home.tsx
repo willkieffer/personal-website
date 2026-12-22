@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import linkedinphoto from './assets/linkedinphoto.png'
+import headshot from './assets/william-kieffer.webp'
 import pokeMark from './assets/poke-mark.svg'
 import pulseLogo from './assets/pulseLogo.png'
 import verdeLogo from './assets/verdeLogo.png'
@@ -329,7 +329,7 @@ const Home = () => {
           <div className="relative flex justify-center">
             <div className="absolute inset-x-6 bottom-0 top-10 rounded-md border border-white/10 bg-[linear-gradient(135deg,rgba(255,255,255,0.08),rgba(255,255,255,0.02))]" />
             <img
-              src={linkedinphoto}
+              src={headshot}
               title="Headshot"
               id="headshot"
               alt="William Kieffer headshot"
